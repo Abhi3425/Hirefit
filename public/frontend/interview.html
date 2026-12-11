@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mock Interview | HireFit</title>
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/builder.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="stylesheet" href="../css/interview.css">
+    <link rel="stylesheet" href="../css/polish.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Mock Interview</h1>
+            <p>Practise with an AI interviewer built from your resume and the job.</p>
+        </div>
+
+        <div class="header-actions">
+            <button type="button" id="dashboardButton">Dashboard</button>
+            <button type="button" id="logoutButton">Log out</button>
+        </div>
+    </header>
+
+    <main class="interview">
+
+        <!-- STEP 1: SETUP -->
+        <section id="setupStage">
+
+            <div class="builder-card">
+                <h2>1. Choose a difficulty</h2>
+                <div class="mode-grid" id="modeGrid" role="radiogroup" aria-label="Interview difficulty">
+                    <label class="mode-card" data-tilt data-mode="easy">
+                        <input type="radio" name="mode" value="easy">
+                        <span class="mode-name">Easy</span>
+                        <span class="mode-about">Friendly warm-up. Basics, your own experience, hints available.</span>
+                        <span class="mode-meta">5 questions · no timer</span>
+                    </label>
+                    <label class="mode-card" data-tilt data-mode="medium">
+                        <input type="radio" name="mode" value="medium" checked>
+                        <span class="mode-name">Medium</span>
+                        <span class="mode-about">Realistic interview. Applied questions, scenarios and a gap in your resume.</span>
+                        <span class="mode-meta">6 questions · 3 min each</span>
+                    </label>
+                    <label class="mode-card" data-tilt data-mode="hard">
+                        <input type="radio" name="mode" value="hard">
+                        <span class="mode-name">Hard</span>
+                        <span class="mode-about">Senior-level pressure. Trade-offs, failure modes and probing follow-ups. No hints.</span>
+                        <span class="mode-meta">7 questions · 2.5 min each</span>
+                    </label>
+                </div>
+            </div>
+
+            <form id="setupForm" class="builder-form" autocomplete="off" onsubmit="return false;">
+                <section class="builder-card">
+                    <h2>2. About the job</h2>
+                    <div class="form-group">
+                        <label for="jobTitle">Job title (optional)</label>
+                        <input id="jobTitle" maxlength="80" placeholder="e.g. Data Analyst">
+                    </div>
+                    <div class="form-group">
+                        <label for="jobDescription">Job description</label>
+                        <textarea id="jobDescription" rows="6" placeholder="Paste the job posting here."></textarea>
+                    </div>
+                </section>
+
+                <section class="builder-card">
+                    <h2>3. Your resume</h2>
+                    <div class="form-group">
+                        <label for="resumeText">Resume text</label>
+                        <textarea id="resumeText" rows="8"
+                            placeholder="Paste your resume text, or analyze a resume on the dashboard first and it is filled in here."></textarea>
+                    </div>
+                    <p class="field-note" id="prefillNote"></p>
+                </section>
+
+                <button type="button" class="primary-button" id="startButton">Start interview</button>
+                <p class="builder-hint" id="setupMessage" aria-live="polite"></p>
+            </form>
+
+        </section>
+
+        <!-- STEP 2: INTERVIEW -->
+        <section id="interviewStage" hidden>
+
+            <div class="builder-card">
+                <div class="progress-row">
+                    <span id="progressLabel">Question 1 of 5</span>
+                    <span class="mode-pill" id="modePill">Medium</span>
+                    <span class="timer" id="timer" aria-live="off" hidden>3:00</span>
+                </div>
+                <div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div>
+
+                <p class="question-kind" id="questionKind"></p>
+                <h2 class="question-text" id="questionText"></h2>
+
+                <div class="question-tools">
+                    <button type="button" class="clear-button" id="hintButton">Show hint</button>
+                    <button type="button" class="clear-button" id="speakButton">Read aloud</button>
+                    <button type="button" class="clear-button" id="micButton">Speak my answer</button>
+                </div>
+                <p class="hint-box" id="hintBox" hidden></p>
+
+                <label class="sr-only" for="answerText">Your answer</label>
+                <textarea id="answerText" rows="9" placeholder="Type your answer as if you were speaking to the interviewer."></textarea>
+                <p class="answer-meta"><span id="wordCount">0 words</span></p>
+
+                <div class="builder-actions">
+                    <button type="button" class="primary-button" id="submitButton">Submit answer</button>
+                    <button type="button" class="clear-button" id="skipButton">Skip question</button>
+                    <button type="button" class="clear-button" id="endButton">End interview</button>
+                </div>
+                <p class="builder-hint" id="interviewMessage" aria-live="polite"></p>
+            </div>
+
+            <div class="builder-card feedback-card" id="feedbackCard" hidden>
+                <div class="feedback-head">
+                    <div class="score-badge" id="scoreBadge">0</div>
+                    <div>
+                        <h2 id="verdict">Verdict</h2>
+                        <p class="builder-hint" id="feedbackMeta"></p>
+                    </div>
+                </div>
+                <div class="feedback-cols">
+                    <div>
+                        <h3>What worked</h3>
+                        <ul id="strengthList"></ul>
+                    </div>
+                    <div>
+                        <h3>To improve</h3>
+                        <ul id="improveList"></ul>
+                    </div>
+                </div>
+                <div class="concept-row reveal" id="conceptRow" hidden>
+                    <h3>Key ideas for this question</h3>
+                    <p class="legend">Highlighted: you covered it. Circled in red pen: still missing.</p>
+                    <div class="concept-chips" id="conceptChips"></div>
+                </div>
+                <h3>A strong answer would</h3>
+                <p id="modelAnswer" class="model-answer"></p>
+                <div id="followUpBox" class="follow-up" hidden>
+                    <h3>Interviewer follow-up</h3>
+                    <p id="followUpText"></p>
+                </div>
+                <button type="button" class="primary-button" id="nextButton">Next question</button>
+            </div>
+
+        </section>
+
+        <!-- STEP 3: RESULTS -->
+        <section id="resultStage" hidden>
+            <div class="builder-card">
+                <h2>Interview complete</h2>
+                <div class="result-top">
+                    <div class="score-badge big" id="overallBadge">0</div>
+                    <div>
+                        <p class="result-grade"><span class="grade-mark reveal" id="gradeMark"><span id="overallGrade"></span><svg class="pen-loop" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M10 24 C 4 10, 40 3, 68 4 C 102 5, 118 14, 113 26 C 108 37, 70 38, 40 36 C 14 34, 3 27, 9 15" /></svg></span></p>
+                        <p class="builder-hint" id="overallNext"></p>
+                    </div>
+                </div>
+                <h3>By question type</h3>
+                <ul id="kindList" class="kind-list"></ul>
+                <div id="practiseBox" hidden>
+                    <h3>Practise these skills</h3>
+                    <ul id="practiseList"></ul>
+                </div>
+                <h3>Your answers</h3>
+                <ol id="reviewList" class="review-list"></ol>
+                <div class="builder-actions">
+                    <button type="button" class="primary-button" id="againButton">Try again</button>
+                    <button type="button" class="clear-button" id="harderButton">Change difficulty</button>
+                    <button type="button" class="clear-button" id="printButton">Print results</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/motion.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/interview_motion.js"></script>
+    <script src="../js/interview.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | HireFit</title>
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/polish.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+    <!-- the landing page, blurred behind the sign-in dialog -->
+    <div class="auth-backdrop" aria-hidden="true">
+        <iframe src="index.html" tabindex="-1" title=""></iframe>
+    </div>
+
+        <main class="auth-main">
+        <div class="auth-card" role="dialog" aria-labelledby="authTitle">
+
+            <a class="auth-close" href="index.html" aria-label="Close and go back to the home page">&times;</a>
+
+            <div class="auth-head">
+                <h1 id="authTitle">Log in</h1>
+                <a href="register.html">I don't have an account</a>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required>
+                </div>
+
+                <button
+                    type="submit"
+                    class="auth-button">
+                    Log in
+                </button>
+
+                <p
+                    id="loginMessage"
+                    class="message">
+                </p>
+
+            </form>
+
+            <p class="auth-help"><a href="forgot_password.html">Can't sign in?</a></p>
+
+            <div class="google-block" id="googleBlock" hidden>
+                <p class="or-divider"><span>or</span></p>
+                <div id="googleSignIn"></div>
+            </div>
+
+        </div>
+        </main>
+
+    </div>
+
+    <script src="../js/motion.js"></script>
+    <script src="../js/recovery.js"></script>
+    <script src="../js/login.js"></script>
+    <script src="../js/google_auth.js"></script>
+
+</body>
+
+</html>

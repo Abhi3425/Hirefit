@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | HireFit</title>
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/polish.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+    <!-- the landing page, blurred behind the sign-in dialog -->
+    <div class="auth-backdrop" aria-hidden="true">
+        <iframe src="index.html" tabindex="-1" title=""></iframe>
+    </div>
+
+        <main class="auth-main">
+        <div class="auth-card" role="dialog">
+            <a class="auth-close" href="index.html" aria-label="Close and go back to the home page">&times;</a>
+
+            <h1>Create your account</h1>
+
+            <p class="subtitle">
+                Free. Your history is saved to this account.
+            </p>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Minimum 8 characters"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Confirm your password"
+                        required>
+                </div>
+
+                <button
+                    type="submit"
+                    class="auth-button">
+                    Create Account
+                </button>
+
+                <p
+                    id="registerMessage"
+                    class="message">
+                </p>
+
+            </form>
+
+            <div class="google-block" id="googleBlock" hidden>
+                <p class="or-divider"><span>or</span></p>
+                <div id="googleSignIn"></div>
+            </div>
+
+            <p class="switch-auth"><a href="privacy.html">How we handle your data</a> &middot; 
+                Already registered?
+                <a href="login.html">Log in</a>
+            </p>
+
+        </div>
+        </main>
+
+    </div>
+
+    <script src="../js/motion.js"></script>
+    <script src="../js/recovery.js"></script>
+    <script src="../js/register.js"></script>
+    <script src="../js/google_auth.js"></script>
+
+</body>
+
+</html>

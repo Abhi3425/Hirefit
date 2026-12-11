@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Try the Mock Interview demo | HireFit</title>
+    <meta name="description" content="Try a free 2-minute mock interview demo. No account needed.">
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/builder.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="stylesheet" href="../css/interview.css">
+    <link rel="stylesheet" href="../css/demo.css">
+    <link rel="stylesheet" href="../css/polish.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+</head>
+
+<body>
+
+    <div class="demo-banner">
+        <span><strong>Demo</strong> · no account needed · about 2 minutes · you can run it once</span>
+        <span class="demo-banner-links">
+            <a href="login.html">Log in</a>
+            <a href="register.html" class="demo-signup">Sign up free</a>
+        </span>
+    </div>
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Mock Interview: demo</h1>
+            <p>See how the AI interviewer works, using a sample resume.</p>
+        </div>
+        <div class="header-actions">
+            <button type="button" id="homeButton">Back to home</button>
+        </div>
+    </header>
+
+    <main class="interview">
+
+        <!-- INTRO -->
+        <section id="introStage">
+            <div class="builder-card">
+                <h2>How it works</h2>
+                <ol class="demo-steps">
+                    <li><strong>Sample profile.</strong> You will play Priya, a junior data analyst applying for a Data Analyst job.
+                        In the real app, the questions come from <em>your</em> resume and the job you paste.</li>
+                    <li><strong>Three questions, three difficulties.</strong> One Easy, one Medium and one Hard, so you see how the
+                        interviewer changes.</li>
+                    <li><strong>Instant feedback.</strong> Each answer gets a score out of 10, what worked, what to fix and what a
+                        strong answer includes. Type your own, or press <em>Use a sample answer</em> to see it fast.</li>
+                </ol>
+                <button type="button" class="primary-button" id="startButton">Start the demo</button>
+                <p class="builder-hint" id="introMessage" aria-live="polite"></p>
+            </div>
+
+            <div class="builder-card" id="usedCard" hidden>
+                <h2>You have already tried the demo</h2>
+                <p>Create a free account to run unlimited interviews with your own resume and any job description.</p>
+                <div class="builder-actions">
+                    <a class="primary-button demo-link" href="register.html">Create free account</a>
+                    <a class="clear-button demo-link" href="login.html">Log in</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERVIEW -->
+        <section id="interviewStage" hidden>
+
+            <details class="builder-card demo-profile">
+                <summary>Sample resume and job (what the questions are based on)</summary>
+                <h3 id="profileTitle">Job</h3>
+                <p id="profileJob"></p>
+                <h3>Resume</h3>
+                <pre id="profileResume"></pre>
+            </details>
+
+            <div class="builder-card">
+                <div class="progress-row">
+                    <span id="progressLabel">Question 1 of 3</span>
+                    <span class="mode-pill" id="modePill">Easy</span>
+                </div>
+                <div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div>
+                <p class="mode-blurb" id="modeBlurb"></p>
+
+                <h2 class="question-text" id="questionText"></h2>
+
+                <div class="question-tools">
+                    <button type="button" class="clear-button" id="hintButton">Show hint</button>
+                    <button type="button" class="clear-button" id="sampleButton">Use a sample answer</button>
+                </div>
+                <p class="hint-box" id="hintBox" hidden></p>
+
+                <label class="sr-only" for="answerText">Your answer</label>
+                <textarea id="answerText" rows="8" maxlength="1500"
+                    placeholder="Type your answer as if you were speaking to the interviewer."></textarea>
+                <p class="answer-meta"><span id="wordCount">0 words</span></p>
+
+                <div class="builder-actions">
+                    <button type="button" class="primary-button" id="submitButton">Submit answer</button>
+                </div>
+                <p class="builder-hint" id="interviewMessage" aria-live="polite"></p>
+            </div>
+
+            <div class="builder-card feedback-card" id="feedbackCard" hidden>
+                <div class="feedback-head">
+                    <div class="score-badge" id="scoreBadge">0</div>
+                    <div>
+                        <h2 id="verdict">Verdict</h2>
+                        <p class="builder-hint" id="feedbackMeta"></p>
+                    </div>
+                </div>
+                <div class="feedback-cols">
+                    <div>
+                        <h3>What worked</h3>
+                        <ul id="strengthList"></ul>
+                    </div>
+                    <div>
+                        <h3>To improve</h3>
+                        <ul id="improveList"></ul>
+                    </div>
+                </div>
+                <div class="concept-row reveal" id="conceptRow" hidden>
+                    <h3>Key ideas for this question</h3>
+                    <p class="legend">Highlighted: you covered it. Circled in red pen: still missing.</p>
+                    <div class="concept-chips" id="conceptChips"></div>
+                </div>
+                <h3>A strong answer would</h3>
+                <p id="modelAnswer" class="model-answer"></p>
+                <div id="followUpBox" class="follow-up" hidden>
+                    <h3>Interviewer follow-up</h3>
+                    <p id="followUpText"></p>
+                </div>
+                <button type="button" class="primary-button" id="nextButton">Next question</button>
+            </div>
+
+        </section>
+
+        <!-- RESULT -->
+        <section id="resultStage" hidden>
+            <div class="builder-card">
+                <h2>Demo complete</h2>
+                <div class="result-top">
+                    <div class="score-badge big" id="overallBadge">0</div>
+                    <div>
+                        <p class="result-grade"><span class="grade-mark reveal" id="gradeMark"><span id="overallGrade"></span><svg class="pen-loop" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M10 24 C 4 10, 40 3, 68 4 C 102 5, 118 14, 113 26 C 108 37, 70 38, 40 36 C 14 34, 3 27, 9 15" /></svg></span></p>
+                        <p class="builder-hint" id="overallNext"></p>
+                    </div>
+                </div>
+                <h3>Your answers</h3>
+                <ol id="reviewList" class="review-list"></ol>
+            </div>
+
+            <div class="builder-card demo-cta">
+                <h2>Now try it with your own resume</h2>
+                <p>A free account lets you upload your resume, paste any job description and run Easy, Medium and Hard
+                    interviews as often as you like. It also checks your resume match, tailors your resume and writes your
+                    cover letter.</p>
+                <div class="builder-actions">
+                    <a class="primary-button demo-link" href="register.html">Create free account</a>
+                    <a class="clear-button demo-link" href="login.html">Log in</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/motion.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/interview_motion.js"></script>
+    <script src="../js/demo.js"></script>
+
+</body>
+
+</html>

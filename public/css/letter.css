@@ -1,0 +1,48 @@
+/* Cover letter page (layout comes from builder.css) */
+
+.letter-paper {
+    width: 100%;
+    min-height: 560px;
+    padding: 44px 48px;
+    border: 0;
+    background: #fff;
+    color: #111;
+    box-shadow: var(--paper-shadow);
+    font: 15px/1.6 Georgia, "Times New Roman", serif;
+    resize: vertical;
+}
+
+.field-note {
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.builder-form > .primary-button {
+    justify-self: start;
+}
+
+@media (max-width: 960px) {
+    .letter-paper {
+        padding: 26px 22px;
+    }
+}
+
+@media print {
+    .letter-paper {
+        box-shadow: none;
+        padding: 0;
+        min-height: 0;
+        height: auto;
+        resize: none;
+        overflow: visible;
+    }
+}

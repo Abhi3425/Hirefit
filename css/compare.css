@@ -1,0 +1,127 @@
+/* Compare two analyses */
+
+.compare-page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(16px, 3vw, 36px) clamp(16px, 4vw, 40px) 72px;
+    display: grid;
+    gap: 20px;
+}
+
+.compare-card {
+    background: var(--sheet);
+    border-radius: 3px;
+    padding: 24px 26px;
+    box-shadow: var(--paper-shadow);
+}
+
+.compare-card h2 {
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.pick-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.pick-row label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.pick-row select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1.5px solid var(--rule);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.pick-row .primary-button {
+    margin-bottom: 12px;
+}
+
+.compare-message,
+.compare-note {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.trend svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.trend-empty {
+    color: var(--ink-soft);
+}
+
+.score-table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+}
+
+.score-table th,
+.score-table td {
+    padding: 9px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--rule-soft);
+}
+
+.score-table th:not(:first-child),
+.score-table td:not(:first-child) {
+    text-align: right;
+}
+
+.up {
+    color: var(--ok);
+    font-weight: 700;
+}
+
+.down {
+    color: var(--bad);
+    font-weight: 700;
+}
+
+.chip-group {
+    margin-top: 18px;
+}
+
+.chip-group h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.chip {
+    display: inline-block;
+    margin: 0 6px 6px 0;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--rule-soft);
+    font-size: 14px;
+}
+
+.chip.good {
+    background: #d8f0e3;
+    color: var(--ok);
+}
+
+.chip.bad {
+    background: #fbdde2;
+    color: var(--bad);
+}
+
+@media (max-width: 720px) {
+    .pick-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

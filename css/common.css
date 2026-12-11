@@ -1,0 +1,376 @@
+/* =========================================================
+   Shared design system.
+   Idea: the app reads a resume the way an editor does, so the
+   visual language is paper, ink, highlighter and red pen.
+   ========================================================= */
+
+
+:root {
+    /* colour */
+    --desk: #e6e9ee;
+    --sheet: #fdfdfc;
+    --ink: #1a2347;
+    --ink-soft: #5a6380;
+    --rule: #c9cfdc;
+    --rule-soft: #dde1ea;
+    --pen: #2a3bd1;
+    --pen-deep: #1c2a9e;
+    --highlight: #ffe04a;
+    --red: #dc2f48;
+    --ok: #1e7b4f;
+    --bad: #dc2f48;
+
+    /* type */
+    --display: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
+    --body: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+    /* shape */
+    --radius: 6px;
+    --paper-shadow: 0 1px 0 rgba(26, 35, 71, .06), 0 14px 30px -18px rgba(26, 35, 71, .35);
+
+    --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--desk);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--display);
+    letter-spacing: -.01em;
+    line-height: 1.15;
+}
+
+a {
+    color: var(--pen);
+}
+
+::selection {
+    background: var(--highlight);
+    color: var(--ink);
+}
+
+:focus-visible {
+    outline: 3px solid var(--pen);
+    outline-offset: 2px;
+}
+
+/* ---------- top bar (dashboard, analysis, history) ---------- */
+
+.dashboard-header,
+.analysis-header,
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 18px clamp(16px, 4vw, 48px);
+    background: var(--sheet);
+    border-bottom: 2px solid var(--ink);
+}
+
+.dashboard-header h1,
+.analysis-header h1,
+.history-header h1 {
+    font-size: 21px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* the mark: a highlighter stroke over a line of text */
+.dashboard-header h1::before,
+.analysis-header h1::before,
+.history-header h1::before {
+    content: "";
+    width: 22px;
+    height: 26px;
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    background:
+        linear-gradient(var(--highlight), var(--highlight)) 3px 6px / 12px 6px no-repeat,
+        linear-gradient(var(--ink), var(--ink)) 3px 15px / 12px 2px no-repeat,
+        var(--sheet);
+}
+
+.dashboard-header p,
+.analysis-header p,
+.history-header p {
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#userName {
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+/* ---------- buttons ---------- */
+
+button,
+.choose-button {
+    font-family: var(--body);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.primary-button,
+.analyze-button,
+.auth-button {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--pen);
+    color: #fff;
+    box-shadow: 0 3px 0 var(--pen-deep);
+    transition: transform .08s var(--ease), box-shadow .08s var(--ease), background-color .15s;
+}
+
+.primary-button:hover:not(:disabled),
+.analyze-button:hover:not(:disabled),
+.auth-button:hover:not(:disabled) {
+    background: #3547e0;
+}
+
+/* pressed like a key */
+.primary-button:active:not(:disabled),
+.analyze-button:active:not(:disabled),
+.auth-button:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--pen-deep);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+#dashboardButton,
+#builderButton,
+#letterButton,
+#interviewButton,
+#homeButton,
+#compareLinkButton,
+#historyButton,
+#logoutButton,
+#recoveryButton,
+.choose-button,
+.view-button {
+    padding: 9px 16px;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink);
+    transition: background-color .15s, color .15s, transform .08s var(--ease);
+}
+
+#dashboardButton:hover,
+#builderButton:hover,
+#letterButton:hover,
+#interviewButton:hover,
+#homeButton:hover,
+#compareLinkButton:hover,
+#historyButton:hover,
+#logoutButton:hover,
+#recoveryButton:hover,
+.choose-button:hover,
+.view-button:hover {
+    background: var(--ink);
+    color: var(--sheet);
+}
+
+#dashboardButton:active,
+#builderButton:active,
+#letterButton:active,
+#interviewButton:active,
+#homeButton:active,
+#compareLinkButton:active,
+#historyButton:active,
+#logoutButton:active,
+#recoveryButton:active,
+.choose-button:active,
+.view-button:active {
+    transform: translateY(1px);
+}
+
+.danger-button,
+.delete-button {
+    padding: 9px 16px;
+    border: 1.5px solid var(--red);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--red);
+    transition: background-color .15s, color .15s, transform .08s var(--ease);
+}
+
+.danger-button:hover:not(:disabled),
+.delete-button:hover:not(:disabled) {
+    background: var(--red);
+    color: #fff;
+}
+
+.danger-button:active,
+.delete-button:active {
+    transform: translateY(1px);
+}
+
+/* ---------- forms ---------- */
+
+label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+    width: 100%;
+    font-family: var(--body);
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--sheet);
+    border: 1.5px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8b93a8;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--pen);
+    box-shadow: 0 0 0 4px rgba(42, 59, 209, .16);
+}
+
+.message {
+    min-height: 22px;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ---------- red-pen loop (login page, score) ---------- */
+/* Default state is fully drawn, so nothing is lost if scripts fail.
+   motion.js adds .js-motion to <html>, then .is-drawn to each .reveal
+   container when it should play. */
+
+.pen-loop {
+    position: absolute;
+    inset: -14% -10%;
+    width: 120%;
+    height: 128%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.pen-loop path {
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+}
+
+.js-motion .reveal:not(.is-drawn) .pen-loop path {
+    stroke-dashoffset: 1;
+}
+
+.js-motion .reveal.is-drawn .pen-loop path {
+    animation: pen-draw .9s var(--ease) both;
+    animation-delay: .5s;
+}
+
+@keyframes pen-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* ---------- highlighter ---------- */
+
+mark,
+.keyword.matched {
+    color: inherit;
+    background: linear-gradient(var(--highlight), var(--highlight)) 0 88% / 100% 62% no-repeat;
+}
+
+.js-motion .reveal:not(.is-drawn) mark,
+.js-motion .reveal:not(.is-drawn) .keyword.matched {
+    background-size: 0% 62%;
+}
+
+.js-motion .reveal.is-drawn mark,
+.js-motion .reveal.is-drawn .keyword.matched {
+    animation: sweep .6s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 250ms);
+}
+
+@keyframes sweep {
+    from {
+        background-size: 0% 62%;
+    }
+
+    to {
+        background-size: 100% 62%;
+    }
+}
+
+/* ---------- accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .001ms !important;
+        animation-delay: 0s !important;
+        transition-duration: .001ms !important;
+    }
+}

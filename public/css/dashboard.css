@@ -1,0 +1,209 @@
+/* Dashboard: three steps (resume, job, analyze), then the extracted text. */
+
+.dashboard-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 44px) clamp(16px, 4vw, 48px) 72px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    counter-reset: step;
+}
+
+/* ---------- the two sheets ---------- */
+
+.dashboard-card {
+    background: var(--sheet);
+    border-radius: 3px;
+    padding: 28px;
+    box-shadow: var(--paper-shadow);
+}
+
+.dashboard-card h2 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.dashboard-card.step h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* these three really are a sequence, so they are numbered */
+.dashboard-card.step h2::before {
+    counter-increment: step;
+    content: counter(step);
+    flex: none;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--sheet);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.section-description {
+    margin: 6px 0 20px;
+    color: var(--ink-soft);
+    max-width: 60ch;
+}
+
+/* ---------- upload ---------- */
+
+.upload-area {
+    margin-bottom: 18px;
+    padding: 30px 20px;
+    text-align: center;
+    border: 2px dashed var(--rule);
+    border-radius: var(--radius);
+    background: #f7f8fb;
+    transition: border-color .2s, background-color .2s, transform .2s var(--ease);
+}
+
+.upload-area input {
+    display: none;
+}
+
+.upload-area.is-dragging {
+    border-color: var(--pen);
+    background: #eceffd;
+    transform: scale(1.01);
+}
+
+.upload-area.has-file {
+    border-style: solid;
+    border-color: var(--ink);
+    background: var(--sheet);
+}
+
+#selectedFile {
+    margin-top: 14px;
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+    font-size: 15px;
+}
+
+.upload-area.has-file #selectedFile {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* ---------- job description ---------- */
+
+#jobDescription {
+    min-height: 260px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* ---------- analyze bar ---------- */
+
+.analyze-card {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+    background: var(--ink);
+    color: #eef0fa;
+    box-shadow: none;
+}
+
+.analyze-card h2 {
+    flex: 1 1 100%;
+}
+
+.analyze-card h2::before {
+    background: var(--highlight);
+    color: var(--ink);
+}
+
+.analyze-card>p:not(.message) {
+    flex: 1 1 280px;
+    color: #b5bbd9;
+}
+
+.analyze-button {
+    flex: none;
+    padding: 14px 30px;
+    font-size: 17px;
+    background: var(--highlight);
+    color: var(--ink);
+    box-shadow: 0 3px 0 #b39a12;
+}
+
+.analyze-button:hover:not(:disabled) {
+    background: #ffe96e;
+}
+
+.analyze-button:active:not(:disabled) {
+    box-shadow: 0 0 0 #b39a12;
+}
+
+.analyze-card .message {
+    flex: 1 1 100%;
+    margin-top: 0;
+    min-height: 0;
+}
+
+/* a pending request: the button shows it is working */
+.analyze-button.is-busy,
+.primary-button.is-busy {
+    position: relative;
+    pointer-events: none;
+}
+
+.is-busy::after {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 10px;
+    vertical-align: -2px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- extracted text ---------- */
+
+.extracted-card {
+    grid-column: 1 / -1;
+}
+
+#resumeText {
+    margin-top: 14px;
+    min-height: 140px;
+    max-height: 420px;
+    overflow: auto;
+    padding: 18px 20px;
+    background: #f7f8fb;
+    border-left: 3px solid var(--highlight);
+    font-family: "Cascadia Mono", Consolas, Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 820px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .dashboard-card {
+        padding: 22px 18px;
+    }
+}

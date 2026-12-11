@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HireFit | Check, tailor and build your resume</title>
+    <meta name="description"
+        content="Upload your resume, paste a job description and see your match score, missing skills and ATS problems. Then tailor it to the job and download it.">
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/landing.css">
+    <link rel="stylesheet" href="../css/fx.css">
+    <link rel="stylesheet" href="../css/polish.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+    <script>document.documentElement.classList.add("sx-js");</script>
+</head>
+
+<body id="top">
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-nav" data-hide-on-scroll>
+        <a class="brand" href="index.html"><img class="brand-mark" src="../assets/logo.svg" alt="" width="32" height="32">HireFit</a>
+        <nav aria-label="Main">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#how" class="nav-link">How it works</a>
+            <a href="demo.html" class="nav-link">Demo</a>
+            <a href="login.html" class="nav-button" data-auth-link="login">Log in</a>
+            <a href="register.html" class="nav-button solid" data-auth-link="register">Sign up free</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Resume checker, tailor and builder</p>
+                <h1 data-split>Know how well your resume fits the job.</h1>
+                <p class="lead" data-rise>
+                    Upload your resume, paste the job description, and get a match score, the skills you are missing
+                    and the ATS problems to fix. Then tailor the resume to that job and download it.
+                </p>
+                <div class="hero-actions" data-rise>
+                    <a href="register.html" class="cta" data-auth-link="register">Get started free</a>
+                    <a href="demo.html" class="cta ghost">Try the 2-minute demo</a>
+                    <a href="login.html" class="cta ghost" data-auth-link="login">I already have an account</a>
+                </div>
+                <ul class="hero-points">
+                    <li>PDF and DOCX supported</li>
+                    <li>Works offline, no AI key needed</li>
+                    <li>Your file is deleted right after reading</li>
+                </ul>
+            </div>
+
+            <figure class="markup-demo reveal" aria-label="Example of a marked-up resume line">
+                <div class="sheet-snippet">
+                    <p class="markup-line">Built weekly dashboards in <mark>Python</mark> and <mark>SQL</mark> that cut
+                        report prep time by 40%.</p>
+                    <p class="markup-line">The job also asks for <span class="pen-circle">Kubernetes<svg class="pen-loop"
+                                viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
+                                <path pathLength="1"
+                                    d="M10 24 C 4 10, 40 3, 68 4 C 102 5, 118 14, 113 26 C 108 37, 70 38, 40 36 C 14 34, 3 27, 9 15" />
+                            </svg></span>.</p>
+                </div>
+                <figcaption>Skills you have get highlighted. Skills the job wants and you have not listed get circled.
+                </figcaption>
+            </figure>
+        </section>
+
+        <!-- BRIEF: what the site does, visible before login -->
+        <section class="about-brief" id="about" aria-labelledby="briefTitle">
+            <h2 id="briefTitle">What this website does</h2>
+            <p>HireFit checks your resume against a job description, the way a recruiter's screening software
+                would. It shows your match score, the skills the job wants that your resume is missing, and the formatting
+                problems that can get a resume rejected.</p>
+            <p>You can then tailor the resume to that job, build a new one from templates, write a cover letter and
+                practise interview questions. No account is needed to try the demo; log in to save your results.</p>
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <!-- FEATURES: what the website does -->
+        <section class="sx" id="features" aria-label="What HireFit does">
+
+            <div class="sx-row sx-reveal">
+                <div class="sx-copy">
+                    <p class="sx-kicker">Match score</p>
+                    <h2>Know how well you fit before you apply</h2>
+                    <p>One score for how well your resume fits the job, built from skills, keywords and text similarity.
+                        Edit the resume, check again, and watch the number move.</p>
+                </div>
+                <div class="sx-visual sx-score">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+                        <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                        <circle class="ring-fg" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/>
+                    </svg>
+                    <p class="sx-score-num"><span data-count="82">82</span><small>%</small></p>
+                    <p class="sx-score-label">match with this job</p>
+                </div>
+            </div>
+
+            <div class="sx-row flip sx-reveal">
+                <div class="sx-copy">
+                    <p class="sx-kicker">Skill gap</p>
+                    <h2>See exactly which skills you are missing</h2>
+                    <p>See which skills you already show, which ones the job wants that you lack, and how to learn them.</p>
+                </div>
+                <div class="sx-visual sx-chips">
+                    <p class="sx-cap">Your resume shows</p>
+                    <div><span class="sx-chip ok" style="--i:0">Python</span><span class="sx-chip ok" style="--i:1">SQL</span><span class="sx-chip ok" style="--i:2">Excel</span></div>
+                    <p class="sx-cap">The job also wants</p>
+                    <div><span class="sx-chip miss" style="--i:3">Kubernetes</span><span class="sx-chip miss" style="--i:4">Docker</span><span class="sx-chip miss" style="--i:5">AWS</span></div>
+                </div>
+            </div>
+
+            <div class="sx-row sx-reveal">
+                <div class="sx-copy">
+                    <p class="sx-kicker">ATS and wording check</p>
+                    <h2>Catch what screening software catches</h2>
+                    <p>Checks sections, contact details, action verbs, measurable results and length. Points at the exact lines
+                        with weak phrases, buzzwords and bullets that have no numbers.</p>
+                </div>
+                <div class="sx-visual sx-list">
+                    <p class="sx-row-item good" style="--i:0">Contact details found</p>
+                    <p class="sx-row-item good" style="--i:1">Standard sections present</p>
+                    <p class="sx-row-item warn" style="--i:2">3 bullets have no numbers</p>
+                    <p class="sx-row-item warn" style="--i:3">&ldquo;Hard-working&rdquo; is a buzzword</p>
+                </div>
+            </div>
+
+            <div class="sx-row flip sx-reveal">
+                <div class="sx-copy">
+                    <p class="sx-kicker">Tailor and build</p>
+                    <h2>Tailor your resume, then build the rest</h2>
+                    <p>Rewrites your resume for the role using only facts that are already in it. Build a new one from
+                        templates, and draft a cover letter from your own facts. Download as PDF or Word.</p>
+                </div>
+                <div class="sx-visual sx-tiles">
+                    <p class="sx-tile" style="--i:0"><b>Tailored resume</b><span>.docx</span></p>
+                    <p class="sx-tile" style="--i:1"><b>Resume builder</b><span>PDF or Word</span></p>
+                    <p class="sx-tile" style="--i:2"><b>Cover letter</b><span>Edit, then download</span></p>
+                </div>
+            </div>
+
+            <div class="sx-row sx-reveal">
+                <div class="sx-copy">
+                    <p class="sx-kicker">Mock interview</p>
+                    <h2>Practise the questions you will actually get</h2>
+                    <p>Choose Easy, Medium or Hard. Questions come from your resume and the job, with a score and
+                        feedback on every answer.</p>
+                </div>
+                <div class="sx-visual sx-chat">
+                    <p class="sx-bubble q" style="--i:0">Tell me about a time you cut report prep time.</p>
+                    <p class="sx-bubble a" style="--i:1">I built weekly dashboards in Python and SQL that cut prep time by 40%.</p>
+                    <p class="sx-bubble s" style="--i:2">Score 8/10. Strong result. Add how many people used it.</p>
+                </div>
+            </div>
+
+            <ul class="sx-also sx-reveal" aria-label="Also included">
+                <li style="--i:0">Compare and track your score over time</li>
+                <li style="--i:1">History and printable reports</li>
+                <li style="--i:2">Private: files are deleted right after reading</li>
+            </ul>
+        </section>
+
+        <section class="section alt" id="how">
+            <h2>How it works</h2>
+            <ol class="steps" data-stagger>
+                <li>
+                    <h3>Add your resume</h3>
+                    <p>Upload a PDF or DOCX, or build a new one in the resume builder.</p>
+                </li>
+                <li>
+                    <h3>Paste the job description</h3>
+                    <p>Copy the posting for the job you want to apply to.</p>
+                </li>
+                <li>
+                    <h3>Fix and download</h3>
+                    <p>Read your score and suggestions, tailor the resume and download it.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- FINAL CTA -->
+        <section class="final" data-rise>
+            <h2>Ready to check your resume?</h2>
+            <p>It is free to create an account. You can also continue with Google.</p>
+            <a href="register.html" class="cta" data-auth-link="register">Create my account</a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-about">
+                <p class="footer-brand"><img class="brand-mark" src="../assets/logo.svg" alt="" width="28" height="28">HireFit</p>
+                <p class="footer-text">Check how well your resume fits a job, fix what is missing, and practise for the interview.
+                    Uploaded files are deleted as soon as the text is read.</p>
+            </div>
+            <nav class="footer-col" aria-label="Product">
+                <h2>Product</h2>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#how">How it works</a>
+                <a href="demo.html">Try the demo</a>
+            </nav>
+            <nav class="footer-col" aria-label="Account">
+                <h2>Account</h2>
+                <a href="login.html" data-auth-link="login">Log in</a>
+                <a href="register.html" data-auth-link="register">Sign up free</a>
+            </nav>
+            <nav class="footer-col" aria-label="Legal">
+                <h2>Legal</h2>
+                <a href="privacy.html">Privacy</a>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 HireFit. All rights reserved.</p>
+            <a href="#top">Back to top &uarr;</a>
+        </div>
+    </footer>
+
+    <script src="../js/motion.js"></script>
+    <script src="../js/landing.js"></script>
+    <script src="../js/fx.js"></script>
+    <script src="../js/sections.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,524 @@
+/* Resume builder: form on the left, live paper preview on the right. */
+
+.builder {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(16px, 3vw, 36px) clamp(16px, 4vw, 40px) 72px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.builder-form {
+    display: grid;
+    gap: 18px;
+}
+
+.builder-card {
+    background: var(--sheet);
+    border-radius: 3px;
+    padding: 22px 24px;
+    box-shadow: var(--paper-shadow);
+}
+
+.builder-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.builder-card .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.builder-card .form-group {
+    margin-bottom: 12px;
+}
+
+.builder-card label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.builder-card input,
+.builder-card select,
+.builder-card textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1.5px solid var(--rule);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.builder-card input[type="color"] {
+    height: 40px;
+    padding: 3px;
+}
+
+.builder-card textarea {
+    resize: vertical;
+}
+
+.entry {
+    padding: 14px 0 4px;
+    border-top: 1px dashed var(--rule);
+}
+
+.entry:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.entry .remove-button,
+.add-button,
+.clear-button {
+    padding: 7px 14px;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink);
+}
+
+.entry .remove-button {
+    margin-bottom: 12px;
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.add-button:hover,
+.clear-button:hover {
+    background: var(--ink);
+    color: var(--sheet);
+}
+
+/* ---------- right side ---------- */
+
+.builder-side {
+    position: sticky;
+    top: 12px;
+}
+
+.builder-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.builder-hint {
+    margin: 10px 0 14px;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.paper {
+    --accent: #2a3bd1;
+    background: #fff;
+    color: #111;
+    padding: 40px 44px;
+    box-shadow: var(--paper-shadow);
+    min-height: 560px;
+    font-size: 13px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.paper .r-name {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.paper .r-title {
+    font-size: 15px;
+    margin-top: 2px;
+}
+
+.paper .r-contact {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #444;
+}
+
+.paper h3 {
+    margin: 18px 0 6px;
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111;
+    padding-bottom: 2px;
+}
+
+.paper .r-entry {
+    margin-bottom: 8px;
+}
+
+.paper .r-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+}
+
+.paper .r-head span:last-child {
+    font-weight: 400;
+    font-style: italic;
+    white-space: nowrap;
+}
+
+.paper ul {
+    margin: 3px 0 0 18px;
+}
+
+.paper p {
+    margin: 2px 0;
+    white-space: pre-line;
+}
+
+.paper .r-empty {
+    color: #888;
+    font-style: italic;
+}
+
+/* Classic: centered, serif, black rules */
+.paper.tpl-classic {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.paper.tpl-classic .r-top {
+    text-align: center;
+}
+
+/* Modern: left aligned, accent bar and headings */
+.paper.tpl-modern {
+    font-family: var(--body);
+    border-top: 10px solid var(--accent);
+}
+
+.paper.tpl-modern .r-name,
+.paper.tpl-modern h3 {
+    color: var(--accent);
+}
+
+.paper.tpl-modern h3 {
+    border-bottom-color: var(--accent);
+}
+
+/* Compact: smaller type, tighter spacing */
+.paper.tpl-compact {
+    font-family: var(--body);
+    font-size: 11.5px;
+    line-height: 1.35;
+    padding: 28px 34px;
+}
+
+.paper.tpl-compact .r-name {
+    font-size: 22px;
+}
+
+.paper.tpl-compact h3 {
+    margin-top: 12px;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+@media (max-width: 960px) {
+    .builder {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .builder-side {
+        position: static;
+    }
+
+    .paper {
+        padding: 26px 22px;
+    }
+}
+
+@media (max-width: 520px) {
+    .builder-card .row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Print: only the resume, on a clean page (this is what "Save as PDF" captures) */
+@media print {
+    @page {
+        margin: 12mm;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .builder {
+        display: block;
+        padding: 0;
+        max-width: none;
+    }
+
+    .builder-side {
+        position: static;
+    }
+
+    .paper {
+        box-shadow: none;
+        padding: 0;
+        min-height: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .paper.tpl-modern {
+        border-top-width: 6px;
+        padding-top: 14px;
+    }
+}
+
+/* ---------- template gallery ---------- */
+
+.tpl-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.tpl-choice {
+    display: grid;
+    gap: 6px;
+    padding: 6px;
+    border: 2px solid var(--rule);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.tpl-choice:hover {
+    border-color: var(--ink-soft);
+}
+
+.tpl-choice[aria-pressed="true"] {
+    border-color: var(--pen);
+    box-shadow: 0 0 0 2px var(--pen) inset;
+}
+
+.tpl-name {
+    text-align: center;
+    font-weight: 600;
+}
+
+.accent-row {
+    max-width: 200px;
+}
+
+/* mini page sketches */
+.thumb {
+    --c: var(--pen);
+    display: block;
+    height: 96px;
+    padding: 8px 9px;
+    border: 1px solid var(--rule-soft);
+    background: #fff;
+    overflow: hidden;
+}
+
+.thumb i {
+    display: block;
+    height: 7px;
+    width: 55%;
+    margin-bottom: 7px;
+    background: #222;
+}
+
+.thumb b {
+    display: block;
+    height: 3px;
+    margin-bottom: 5px;
+    background: #c4c8d4;
+}
+
+.thumb b:nth-of-type(odd) {
+    width: 90%;
+}
+
+.thumb b:nth-of-type(even) {
+    width: 70%;
+}
+
+.thumb-classic i,
+.thumb-elegant i {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.thumb-elegant i {
+    background: var(--c);
+}
+
+.thumb-modern {
+    border-top: 6px solid var(--c);
+}
+
+.thumb-modern i {
+    background: var(--c);
+}
+
+.thumb-compact i {
+    height: 5px;
+    background: var(--c);
+}
+
+.thumb-compact b {
+    height: 2px;
+    margin-bottom: 3px;
+}
+
+.thumb-executive i {
+    width: 70%;
+    height: 6px;
+    border-bottom: 3px double #222;
+    background: transparent;
+    padding-bottom: 3px;
+    height: 10px;
+}
+
+.thumb-minimal i {
+    width: 40%;
+    height: 4px;
+    background: #777;
+}
+
+.thumb-minimal b {
+    background: #e2e4ea;
+}
+
+.thumb-banner {
+    padding-top: 0;
+}
+
+.thumb-banner i {
+    width: auto;
+    height: 22px;
+    margin: 0 -9px 8px;
+    background: var(--c);
+}
+
+/* ---------- more resume templates ---------- */
+
+/* Executive: serif, left aligned, double rule under the name */
+.paper.tpl-executive {
+    font-family: Cambria, Georgia, "Times New Roman", serif;
+}
+
+.paper.tpl-executive .r-top {
+    padding-bottom: 8px;
+    border-bottom: 4px double var(--accent);
+}
+
+.paper.tpl-executive .r-name {
+    font-size: 30px;
+    font-variant: small-caps;
+    letter-spacing: .03em;
+    color: var(--accent);
+}
+
+.paper.tpl-executive h3 {
+    border-bottom: 0;
+    color: var(--accent);
+    letter-spacing: .12em;
+}
+
+/* Minimal: light, airy, no rules */
+.paper.tpl-minimal {
+    font-family: var(--body);
+    color: #222;
+}
+
+.paper.tpl-minimal .r-name {
+    font-weight: 500;
+    letter-spacing: .02em;
+}
+
+.paper.tpl-minimal h3 {
+    border-bottom: 0;
+    color: #666;
+    font-weight: 600;
+    letter-spacing: .16em;
+    margin-top: 22px;
+}
+
+/* Banner: colored header band with white text */
+.paper.tpl-banner {
+    font-family: var(--body);
+    padding-top: 0;
+}
+
+.paper.tpl-banner .r-top {
+    margin: 0 -44px 6px;
+    padding: 28px 44px 22px;
+    background: var(--accent);
+    color: #fff;
+}
+
+.paper.tpl-banner .r-contact {
+    color: rgba(255, 255, 255, .88);
+}
+
+.paper.tpl-banner h3 {
+    color: var(--accent);
+    border-bottom: 0;
+    border-left: 5px solid var(--accent);
+    padding-left: 9px;
+}
+
+/* Elegant: centered serif, accent name, centered headings between thin lines */
+.paper.tpl-elegant {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.paper.tpl-elegant .r-top {
+    text-align: center;
+}
+
+.paper.tpl-elegant .r-name {
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+
+.paper.tpl-elegant h3 {
+    text-align: center;
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    border-top: 1px solid var(--accent);
+    padding: 3px 0;
+    font-weight: 600;
+}
+
+@media (max-width: 960px) {
+    .paper.tpl-banner .r-top {
+        margin: 0 -22px 6px;
+        padding: 22px;
+    }
+}
+
+@media print {
+    .paper.tpl-banner .r-top {
+        margin: 0 0 6px;
+        padding: 20px 22px;
+    }
+}

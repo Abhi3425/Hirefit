@@ -1,0 +1,488 @@
+/* Analysis result. The score is circled in pen; matched skills are highlighted,
+   missing ones are marked in red. */
+
+.analysis-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 44px) clamp(16px, 4vw, 48px) 80px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.analysis-card {
+    background: var(--sheet);
+    border-radius: 3px;
+    padding: 26px 28px 28px;
+    box-shadow: var(--paper-shadow);
+    min-width: 0;
+}
+
+.analysis-card h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.analysis-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 22px 0 10px;
+}
+
+.analysis-card p,
+.analysis-card li {
+    max-width: 70ch;
+}
+
+.wide,
+#tailorCard,
+#editorCard,
+.error-card {
+    grid-column: 1 / -1;
+}
+
+/* ---------- status line (no box) ---------- */
+
+.status-card {
+    grid-column: 1 / -1;
+    background: none;
+    box-shadow: none;
+    padding: 0 0 4px;
+}
+
+.status-card h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 2px;
+}
+
+#analysisStatus {
+    font-weight: 600;
+}
+
+/* ---------- score ---------- */
+
+.score-card {
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    column-gap: clamp(24px, 5vw, 64px);
+    align-items: start;
+}
+
+.score-card h2 {
+    grid-column: 1 / -1;
+}
+
+.score-mark {
+    grid-column: 1;
+    grid-row: 2 / span 5;
+    position: relative;
+    justify-self: center;
+    align-self: center;
+    padding: 22px 26px;
+}
+
+.match-score {
+    position: relative;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(84px, 13vw, 132px);
+    line-height: 1;
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+}
+
+.score-card[data-tone="low"] .pen-loop path {
+    stroke: var(--red);
+}
+
+.score-card[data-tone="medium"] .pen-loop path {
+    stroke: var(--pen);
+}
+
+.score-card[data-tone="high"] .pen-loop path {
+    stroke: var(--ok);
+}
+
+.score-card>*:not(h2):not(.score-mark) {
+    grid-column: 2;
+}
+
+.score-status {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.score-status.low-status {
+    color: var(--red);
+}
+
+.score-status.medium-status {
+    color: var(--pen);
+}
+
+.score-status.high-status {
+    color: var(--ok);
+}
+
+.score-progress {
+    height: 10px;
+    border-radius: 2px;
+    background: var(--rule-soft);
+    overflow: hidden;
+}
+
+.score-progress-bar {
+    height: 100%;
+    background: var(--ink);
+    transition: width .9s var(--ease);
+}
+
+.score-progress-bar.low-progress {
+    background: var(--red);
+}
+
+.score-progress-bar.medium-progress {
+    background: var(--pen);
+}
+
+.score-progress-bar.high-progress {
+    background: var(--ok);
+}
+
+.score-details {
+    display: flex;
+    gap: 0;
+    margin: 26px 0 18px;
+}
+
+.score-detail-box {
+    flex: 1;
+    padding: 0 18px;
+    border-left: 2px solid var(--rule);
+}
+
+.score-detail-box:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.score-detail-number {
+    display: block;
+    font-family: var(--display);
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.score-detail-label {
+    display: block;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.score-explanation {
+    color: var(--ink-soft);
+}
+
+/* ---------- skill groups: the edge colour says what the group is ---------- */
+
+.group-matched {
+    border-top: 4px solid var(--highlight);
+}
+
+.group-missing {
+    border-top: 4px solid var(--red);
+}
+
+.group-neutral {
+    border-top: 4px solid var(--ink);
+}
+
+.keyword-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 8px;
+}
+
+.keyword {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 3px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.keyword.missing {
+    color: var(--red);
+    text-decoration: underline wavy var(--red) 1.5px;
+    text-underline-offset: 5px;
+    padding-bottom: 5px;
+}
+
+.keyword.resume-skill,
+.keyword.job-skill {
+    border: 1.5px solid var(--rule);
+    font-weight: 500;
+}
+
+.empty-skill {
+    color: var(--ink-soft);
+    font-style: italic;
+}
+
+/* ---------- quality ---------- */
+
+.quality-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin-bottom: 8px;
+}
+
+.quality-stat {
+    padding: 0 18px;
+    border-left: 2px solid var(--rule);
+}
+
+.quality-stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.quality-stat span {
+    display: block;
+    font-family: var(--display);
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.quality-stat small {
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+.quality-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.quality-badge {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 3px;
+    border: 1.5px solid currentColor;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.quality-badge.ok {
+    color: var(--ok);
+}
+
+.quality-badge.bad {
+    color: var(--red);
+}
+
+#qualityCard>a.quality-badge {
+    margin-top: 22px;
+    transition: background-color .15s, color .15s;
+}
+
+#qualityCard>a.quality-badge:hover {
+    background: var(--ok);
+    color: #fff;
+}
+
+#qualityCard ul,
+#tailorCard ul,
+#qualityCard li {
+    padding-left: 1.2em;
+}
+
+#qualityCard li,
+#tailorCard li {
+    margin-bottom: 6px;
+}
+
+/* ---------- tailor ---------- */
+
+#tailorCard {
+    border-top: 4px solid var(--pen);
+}
+
+.tailor-checks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px 16px;
+    margin-bottom: 20px;
+}
+
+.tailor-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.tailor-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--pen);
+}
+
+.tailor-score {
+    margin: 22px 0 12px;
+    font-weight: 700;
+}
+
+.tailor-text {
+    font-family: "Cascadia Mono", Consolas, Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.tailor-actions {
+    display: flex;
+    gap: 10px;
+    margin: 14px 0 6px;
+    flex-wrap: wrap;
+}
+
+.tailor-note {
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+/* ---------- recommendations: margin notes ---------- */
+
+#recommendations {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+
+#recommendations li {
+    padding: 2px 0 2px 16px;
+    border-left: 3px solid var(--red);
+}
+
+/* ---------- details ---------- */
+
+.details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 40px;
+}
+
+.details p {
+    color: var(--ink-soft);
+}
+
+.details strong {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- error ---------- */
+
+.error-card {
+    border-left: 5px solid var(--red);
+}
+
+#errorMessage {
+    color: var(--red);
+    font-weight: 600;
+}
+
+@media (max-width: 820px) {
+    .analysis-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .analysis-card {
+        padding: 22px 18px;
+    }
+
+    .score-card {
+        display: block;
+        overflow-x: clip;
+    }
+
+    .match-score {
+        font-size: 76px;
+    }
+
+    .score-mark {
+        display: table;
+        margin: 4px auto 16px;
+    }
+
+    .score-details {
+        flex-wrap: wrap;
+        row-gap: 16px;
+    }
+
+    .quality-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 18px;
+    }
+
+    .quality-stat:nth-child(odd) {
+        padding-left: 0;
+        border-left: 0;
+    }
+}
+
+/* ---------- editor ---------- */
+
+#editorCard {
+    border-top: 4px solid var(--highlight);
+}
+
+.editor-text {
+    width: 100%;
+    font-family: "Cascadia Mono", Consolas, Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.editor-meta {
+    margin-top: 8px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.secondary-button {
+    font: inherit;
+    font-weight: 500;
+    padding: 12px 20px;
+    color: var(--ink);
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.secondary-button:hover:not(:disabled) {
+    border-color: var(--ink);
+}
+
+.secondary-button:disabled {
+    color: var(--ink-soft);
+    cursor: default;
+}

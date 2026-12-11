@@ -1,0 +1,169 @@
+/* Login and register. Left: a resume line being marked up. Right: the form. */
+
+.auth-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+
+/* ---------- left panel ---------- */
+
+.auth-aside {
+    background: var(--ink);
+    color: #eef0fa;
+    padding: clamp(28px, 6vw, 72px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+}
+
+.auth-aside .brand {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.aside-title {
+    font-size: clamp(30px, 4.2vw, 52px);
+    font-weight: 800;
+    line-height: 1.04;
+    max-width: 15ch;
+}
+
+.markup-demo {
+    max-width: 46ch;
+}
+
+.markup-demo .sheet-snippet {
+    background: var(--sheet);
+    color: var(--ink);
+    padding: 26px 28px 28px;
+    border-radius: 3px;
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .6);
+    transform: rotate(-1.2deg);
+}
+
+.markup-line {
+    font-size: 17px;
+    line-height: 2;
+}
+
+.markup-line+.markup-line {
+    margin-top: 6px;
+}
+
+.pen-circle {
+    position: relative;
+    display: inline-block;
+    padding: 0 6px;
+    font-weight: 600;
+}
+
+.markup-demo figcaption {
+    margin-top: 22px;
+    font-size: 14px;
+    color: #b5bbd9;
+    max-width: 38ch;
+}
+
+/* ---------- form side ---------- */
+
+.auth-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(24px, 5vw, 64px);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-card h1 {
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.subtitle {
+    margin: 6px 0 28px;
+    color: var(--ink-soft);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.auth-button {
+    width: 100%;
+    margin-top: 6px;
+    font-size: 16px;
+}
+
+.switch-auth {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-soft);
+    font-size: 15px;
+}
+
+.switch-auth a {
+    font-weight: 600;
+}
+
+/* ---------- small screens: keep the idea, drop the weight ---------- */
+
+@media (max-width: 860px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-aside {
+        gap: 20px;
+        padding: 24px 20px 28px;
+    }
+
+    .aside-title {
+        font-size: 28px;
+        max-width: none;
+    }
+
+    .markup-demo {
+        display: none;
+    }
+}
+
+/* ---------- continue with Google ---------- */
+
+.google-block {
+    margin-top: 22px;
+}
+
+.or-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+.or-divider::before,
+.or-divider::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--rule);
+}
+
+#googleSignIn {
+    display: flex;
+    justify-content: center;
+    min-height: 44px;
+}

@@ -1,0 +1,116 @@
+/* History: one sheet per analysis, score in the margin. */
+
+.history-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 44px) clamp(16px, 4vw, 48px) 80px;
+}
+
+.history-card {
+    min-width: 0;
+}
+
+.history-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.history-title h2 {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.history-title p {
+    color: var(--ink-soft);
+    margin-top: 4px;
+}
+
+#historyList {
+    display: grid;
+    gap: 18px;
+}
+
+.history-item {
+    position: relative;
+    padding: 22px 24px 22px 136px;
+    background: var(--sheet);
+    border-radius: 3px;
+    box-shadow: var(--paper-shadow);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+
+.history-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 1px 0 rgba(26, 35, 71, .06), 0 20px 34px -18px rgba(26, 35, 71, .45);
+}
+
+.history-item h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.history-score {
+    position: absolute;
+    left: 24px;
+    top: 14px;
+    width: 92px;
+    font-family: var(--display);
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    border-bottom: 3px solid var(--highlight);
+}
+
+.history-item p {
+    color: var(--ink-soft);
+    font-size: 15px;
+}
+
+.history-item strong {
+    color: var(--ink);
+}
+
+.history-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.empty-history {
+    padding: 44px 28px;
+    border: 2px dashed var(--rule);
+    border-radius: var(--radius);
+    background: var(--sheet);
+}
+
+.empty-history h3 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.empty-history p {
+    color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+    .history-item {
+        padding: 18px 18px 20px;
+    }
+
+    .history-score {
+        position: static;
+        display: inline-block;
+        width: auto;
+        margin-bottom: 8px;
+    }
+}

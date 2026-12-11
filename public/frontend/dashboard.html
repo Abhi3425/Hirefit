@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | HireFit</title>
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/polish.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <div>
+            <h1>HireFit</h1>
+            <p>Analyze your resume against a job description</p>
+        </div>
+
+        <div class="header-actions">
+
+            <span id="userName">Welcome</span>
+
+            <button type="button" id="recoveryButton">
+                Recovery code
+            </button>
+            <button type="button" id="logoutButton">
+                Log out
+            </button>
+            <button
+                type="button"
+                id="letterButton">
+
+                Cover Letter
+
+            </button>
+            <button
+                type="button"
+                id="interviewButton">
+
+                Mock Interview
+
+            </button>
+            <button
+                type="button"
+                id="compareLinkButton">
+
+                Compare
+
+            </button>
+            <button
+                type="button"
+                id="builderButton">
+
+                Resume Builder
+
+            </button>
+            <button
+                type="button"
+                id="historyButton">
+
+                History
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="dashboard-container">
+
+        <!-- RESUME UPLOAD -->
+        <section class="dashboard-card step">
+
+            <h2>Add your resume</h2>
+
+            <p class="section-description">
+                PDF or DOCX. Drop it here or choose a file.
+            </p>
+
+            <div class="upload-area">
+
+                <!-- FILE INPUT -->
+                <input
+                    type="file"
+                    id="resumeFile"
+                    accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+
+                <!-- BUTTON -->
+                <label for="resumeFile" class="choose-button">
+                    Choose file
+                </label>
+
+                <!-- SELECTED FILE -->
+                <p id="selectedFile">
+                    No file selected
+                </p>
+
+            </div>
+
+
+            <!-- UPLOAD BUTTON -->
+            <button
+                type="button"
+                id="uploadButton"
+                class="primary-button">
+
+                Upload resume
+
+            </button>
+
+
+            <!-- UPLOAD MESSAGE -->
+            <p
+                id="uploadMessage"
+                class="message">
+            </p>
+
+        </section>
+
+
+        <!-- JOB DESCRIPTION -->
+        <section class="dashboard-card step">
+
+            <h2>Paste the job description</h2>
+
+            <p class="section-description">
+                The posting you are applying to. Its skills are what your resume is checked against.
+            </p>
+
+            <textarea
+                id="jobDescription"
+                rows="12"
+                placeholder="Paste the job description here...">
+            </textarea>
+
+        </section>
+
+
+        <!-- ANALYZE -->
+        <section class="dashboard-card step analyze-card">
+
+            <h2>Check the match</h2>
+
+            <p>
+                Add a resume and a job description, then run the check.
+            </p>
+
+            <button
+                type="button"
+                id="analyzeButton"
+                class="analyze-button"
+                disabled>
+
+                Analyze resume
+
+            </button>
+
+            <p
+                id="analyzeMessage"
+                class="message">
+            </p>
+
+        </section>
+
+
+        <!-- EXTRACTED TEXT -->
+        <section class="dashboard-card extracted-card">
+
+            <h2>Extracted Resume Text</h2>
+
+            <pre id="resumeText">No resume uploaded yet.</pre>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/recovery.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script src="../js/motion.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+/* Public demo page (shares card, form and interview styles with the real interview page) */
+
+.demo-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 8px clamp(16px, 4vw, 48px);
+    background: var(--ink);
+    color: var(--sheet);
+    font-size: 14px;
+}
+
+.demo-banner a {
+    color: var(--sheet);
+    margin-left: 14px;
+}
+
+.demo-banner a.demo-signup {
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--highlight);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.demo-steps {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding-left: 22px;
+}
+
+.demo-link {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+.demo-profile summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.demo-profile pre {
+    margin-top: 6px;
+    padding: 10px 12px;
+    background: var(--desk);
+    border-radius: var(--radius);
+    font: 13px/1.5 var(--body);
+    white-space: pre-wrap;
+}
+
+.mode-blurb {
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: var(--desk);
+    border-radius: var(--radius);
+    font-size: 14px;
+}
+
+.demo-cta {
+    border: 2px solid var(--ink);
+}
+
+.demo-cta p {
+    margin-bottom: 14px;
+}
+
+@media print {
+    .demo-banner {
+        display: none;
+    }
+}

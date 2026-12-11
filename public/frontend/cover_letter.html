@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cover Letter Builder | HireFit</title>
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/builder.css">
+    <link rel="stylesheet" href="../css/letter.css">
+    <link rel="stylesheet" href="../css/polish.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+</head>
+
+<body>
+
+    <header class="dashboard-header no-print">
+        <div>
+            <h1>Cover Letter Builder</h1>
+            <p>Draft a letter from your resume and the job, then edit it.</p>
+        </div>
+
+        <div class="header-actions">
+            <button type="button" id="dashboardButton">Dashboard</button>
+            <button type="button" id="logoutButton">Log out</button>
+        </div>
+    </header>
+
+    <main class="builder">
+
+        <form id="letterForm" class="builder-form no-print" autocomplete="off">
+
+            <section class="builder-card">
+                <h2>About the job</h2>
+                <div class="row">
+                    <div class="form-group"><label for="company">Company</label><input id="company" maxlength="100"></div>
+                    <div class="form-group"><label for="jobTitle">Job title</label><input id="jobTitle" maxlength="100"></div>
+                </div>
+                <div class="row">
+                    <div class="form-group"><label for="manager">Hiring manager (optional)</label><input id="manager" maxlength="100"></div>
+                    <div class="form-group">
+                        <label for="tone">Tone</label>
+                        <select id="tone">
+                            <option value="professional">Professional</option>
+                            <option value="enthusiastic">Enthusiastic</option>
+                            <option value="concise">Short and direct</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="jobDescription">Job description</label>
+                    <textarea id="jobDescription" rows="6" placeholder="Paste the job posting here."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="why">Why this company? (optional, in your own words)</label>
+                    <textarea id="why" rows="2" maxlength="500"
+                        placeholder="One or two sentences. If you leave this empty, a plain closing line is used."></textarea>
+                </div>
+            </section>
+
+            <section class="builder-card">
+                <h2>About you</h2>
+                <div class="row">
+                    <div class="form-group"><label for="name">Full name</label><input id="name" maxlength="100"></div>
+                    <div class="form-group"><label for="contact">Email and phone</label><input id="contact" maxlength="150"></div>
+                </div>
+                <div class="form-group">
+                    <label for="resumeText">Resume text</label>
+                    <textarea id="resumeText" rows="8" placeholder="Paste your resume text, or analyze a resume on the dashboard first and it is filled in here."></textarea>
+                </div>
+                <p class="field-note" id="prefillNote"></p>
+            </section>
+
+            <button type="button" class="primary-button" id="generateButton">Write my letter</button>
+            <p class="builder-hint" id="letterMessage" aria-live="polite"></p>
+
+        </form>
+
+        <aside class="builder-side">
+            <div class="builder-actions no-print">
+                <button type="button" class="primary-button" id="pdfButton">Download PDF</button>
+                <button type="button" class="primary-button" id="docxButton">Download Word</button>
+                <button type="button" id="copyButton" class="clear-button">Copy text</button>
+            </div>
+            <p class="builder-hint no-print">
+                The letter only uses facts found in your resume. Read it through and change anything that is not you.
+                For PDF, choose "Save as PDF" in the print window.
+            </p>
+            <label class="sr-only" for="letterText">Your letter (editable)</label>
+            <textarea id="letterText" class="letter-paper" rows="22"
+                placeholder="Your letter appears here. You can type in it."></textarea>
+        </aside>
+
+    </main>
+
+    <script src="../js/cover_letter.js"></script>
+
+</body>
+
+</html>

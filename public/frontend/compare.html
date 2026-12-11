@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Compare Analyses | HireFit</title>
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/compare.css">
+    <link rel="stylesheet" href="../css/polish.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <div>
+            <h1>Compare Analyses</h1>
+            <p>See what changed between two checks of your resume.</p>
+        </div>
+
+        <div class="header-actions">
+            <button type="button" id="historyButton">History</button>
+            <button type="button" id="dashboardButton">Dashboard</button>
+        </div>
+    </header>
+
+    <main class="compare-page">
+
+        <section class="compare-card">
+            <h2>Your progress</h2>
+            <div id="trend" class="trend" aria-live="polite"></div>
+        </section>
+
+        <section class="compare-card">
+            <h2>Pick two analyses</h2>
+            <div class="pick-row">
+                <div class="form-group">
+                    <label for="pickA">First analysis</label>
+                    <select id="pickA"></select>
+                </div>
+                <div class="form-group">
+                    <label for="pickB">Second analysis</label>
+                    <select id="pickB"></select>
+                </div>
+                <button type="button" class="primary-button" id="compareButton">Compare</button>
+            </div>
+            <p id="compareMessage" class="compare-message" aria-live="polite"></p>
+        </section>
+
+        <section class="compare-card" id="resultCard" hidden>
+            <h2 id="verdict"></h2>
+            <p id="sameJob" class="compare-note"></p>
+            <table class="score-table">
+                <thead>
+                    <tr><th>Measure</th><th>Before</th><th>After</th><th>Change</th></tr>
+                </thead>
+                <tbody id="scoreRows"></tbody>
+            </table>
+            <div id="chips"></div>
+        </section>
+
+    </main>
+
+    <script src="../js/compare.js"></script>
+
+</body>
+
+</html>

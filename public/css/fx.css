@@ -1,0 +1,99 @@
+/* Landing-page motion. Every "before" state is behind .fx, which fx.js only adds when motion is allowed,
+   so the page is complete with JavaScript off or with reduced motion on. */
+
+/* split text */
+.fx .fx-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: .08em;
+}
+
+.fx .fx-word > span {
+    display: inline-block;
+    transform: translateY(105%);
+}
+
+.fx .fx-in .fx-word > span {
+    animation: fx-word-up .7s var(--ease) both;
+    animation-delay: calc(var(--w) * 60ms + 80ms);
+}
+
+@keyframes fx-word-up {
+    from { transform: translateY(105%); }
+    to   { transform: translateY(0); }
+}
+
+/* scroll-triggered rise (uses translate + animation so it never fights a card's own transform or transition) */
+.fx .fx-rise:not(.fx-in) {
+    opacity: 0;
+    translate: 0 26px;
+}
+
+.fx .fx-rise.fx-in {
+    animation: fx-rise .6s var(--ease) both;
+    animation-delay: var(--d, 0ms);
+}
+
+@keyframes fx-rise {
+    from { opacity: 0; translate: 0 26px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+/* tilt card with spotlight */
+[data-tilt] {
+    position: relative;
+    transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+    will-change: transform;
+}
+
+[data-tilt]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(42, 59, 209, .12), transparent 70%);
+    transition: opacity .25s;
+}
+
+[data-tilt]:hover::after {
+    opacity: 1;
+}
+
+[data-tilt]:hover {
+    box-shadow: 0 18px 36px -18px rgba(26, 35, 71, .45);
+}
+
+/* scroll progress bar */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--pen);
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 60;
+    pointer-events: none;
+}
+
+/* header that hides on scroll down */
+.site-nav[data-hide-on-scroll] {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--desk);
+    transition: transform .3s var(--ease), box-shadow .3s;
+}
+
+.site-nav.is-stuck {
+    box-shadow: 0 1px 0 var(--rule);
+}
+
+.site-nav.is-hidden {
+    transform: translateY(-100%);
+}

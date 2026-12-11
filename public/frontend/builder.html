@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Builder | HireFit</title>
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/builder.css">
+    <link rel="stylesheet" href="../css/polish.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+</head>
+
+<body>
+
+    <header class="dashboard-header no-print">
+        <div>
+            <h1>Resume Builder</h1>
+            <p>Fill in the form, pick a template, download your resume.</p>
+        </div>
+
+        <div class="header-actions">
+            <button type="button" id="dashboardButton">Dashboard</button>
+            <button type="button" id="logoutButton">Log out</button>
+        </div>
+    </header>
+
+    <main class="builder">
+
+        <form id="builderForm" class="builder-form no-print" autocomplete="off">
+
+            <section class="builder-card">
+                <h2>Design</h2>
+                <div class="tpl-gallery" role="group" aria-label="Template">
+                    <button type="button" class="tpl-choice" data-template="classic" aria-pressed="false">
+                        <span class="thumb thumb-classic"><i></i><b></b><b></b><b></b><b></b></span>
+                        <span class="tpl-name">Classic</span>
+                    </button>
+                    <button type="button" class="tpl-choice" data-template="modern" aria-pressed="false">
+                        <span class="thumb thumb-modern"><i></i><b></b><b></b><b></b><b></b></span>
+                        <span class="tpl-name">Modern</span>
+                    </button>
+                    <button type="button" class="tpl-choice" data-template="compact" aria-pressed="false">
+                        <span class="thumb thumb-compact"><i></i><b></b><b></b><b></b><b></b></span>
+                        <span class="tpl-name">Compact</span>
+                    </button>
+                    <button type="button" class="tpl-choice" data-template="executive" aria-pressed="false">
+                        <span class="thumb thumb-executive"><i></i><b></b><b></b><b></b><b></b></span>
+                        <span class="tpl-name">Executive</span>
+                    </button>
+                    <button type="button" class="tpl-choice" data-template="minimal" aria-pressed="false">
+                        <span class="thumb thumb-minimal"><i></i><b></b><b></b><b></b><b></b></span>
+                        <span class="tpl-name">Minimal</span>
+                    </button>
+                    <button type="button" class="tpl-choice" data-template="banner" aria-pressed="false">
+                        <span class="thumb thumb-banner"><i></i><b></b><b></b><b></b><b></b></span>
+                        <span class="tpl-name">Banner</span>
+                    </button>
+                    <button type="button" class="tpl-choice" data-template="elegant" aria-pressed="false">
+                        <span class="thumb thumb-elegant"><i></i><b></b><b></b><b></b><b></b></span>
+                        <span class="tpl-name">Elegant</span>
+                    </button>
+                </div>
+                <div class="form-group accent-row">
+                    <label for="accent">Accent color</label>
+                    <input type="color" id="accent" data-path="accent">
+                </div>
+            </section>
+
+            <section class="builder-card">
+                <h2>Personal details</h2>
+                <div class="row">
+                    <div class="form-group"><label for="p-name">Full name</label><input id="p-name" data-path="personal.name" maxlength="100"></div>
+                    <div class="form-group"><label for="p-title">Job title</label><input id="p-title" data-path="personal.title" maxlength="100"></div>
+                </div>
+                <div class="row">
+                    <div class="form-group"><label for="p-email">Email</label><input id="p-email" type="email" data-path="personal.email" maxlength="100"></div>
+                    <div class="form-group"><label for="p-phone">Phone</label><input id="p-phone" data-path="personal.phone" maxlength="40"></div>
+                </div>
+                <div class="row">
+                    <div class="form-group"><label for="p-location">Location</label><input id="p-location" data-path="personal.location" maxlength="100"></div>
+                    <div class="form-group"><label for="p-links">Links (LinkedIn, GitHub)</label><input id="p-links" data-path="personal.links" maxlength="200"></div>
+                </div>
+            </section>
+
+            <section class="builder-card">
+                <h2>Summary</h2>
+                <textarea id="summary" data-path="summary" rows="4" maxlength="1000"
+                    placeholder="Two or three lines about who you are and what you do best."></textarea>
+            </section>
+
+            <section class="builder-card">
+                <h2>Experience</h2>
+                <div id="list-experience"></div>
+                <button type="button" class="add-button" data-add="experience">+ Add job</button>
+            </section>
+
+            <section class="builder-card">
+                <h2>Education</h2>
+                <div id="list-education"></div>
+                <button type="button" class="add-button" data-add="education">+ Add education</button>
+            </section>
+
+            <section class="builder-card">
+                <h2>Skills</h2>
+                <textarea id="skills" data-path="skills" rows="2" maxlength="600"
+                    placeholder="Python, SQL, Flask, Git"></textarea>
+            </section>
+
+            <section class="builder-card">
+                <h2>Projects</h2>
+                <div id="list-projects"></div>
+                <button type="button" class="add-button" data-add="projects">+ Add project</button>
+            </section>
+
+        </form>
+
+        <aside class="builder-side">
+            <div class="builder-actions no-print">
+                <button type="button" class="primary-button" id="pdfButton">Download PDF</button>
+                <button type="button" class="primary-button" id="docxButton">Download Word</button>
+                <button type="button" id="clearButton" class="clear-button">Start over</button>
+            </div>
+            <p class="builder-hint no-print" id="builderMessage" aria-live="polite">
+                For PDF, choose "Save as PDF" in the print window. Your draft is kept in this browser.
+            </p>
+            <article id="preview" class="paper tpl-classic" aria-label="Resume preview"></article>
+        </aside>
+
+    </main>
+
+    <script src="../js/builder.js"></script>
+
+</body>
+
+</html>

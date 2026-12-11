@@ -1,0 +1,554 @@
+/* Mock interview page (cards and form fields come from builder.css, tokens from common.css) */
+
+.interview {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: clamp(16px, 3vw, 36px) clamp(16px, 4vw, 40px) 72px;
+    display: grid;
+    gap: 18px;
+}
+
+.interview [hidden] {
+    display: none !important;
+}
+
+.interview section {
+    display: grid;
+    gap: 18px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.field-note {
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.interview .builder-form > .primary-button {
+    justify-self: start;
+}
+
+.interview .builder-card h3 {
+    font-family: var(--display);
+    font-size: 15px;
+    margin: 16px 0 6px;
+}
+
+/* ---------- mode picker ---------- */
+
+.mode-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* The .builder-card selectors in builder.css are more specific than a lone class, so repeat the parent. */
+.builder-card .mode-card {
+    position: relative;
+    display: grid;
+    margin-bottom: 0;
+    gap: 6px;
+    align-content: start;
+    padding: 16px;
+    border: 2px solid var(--rule);
+    border-radius: var(--radius);
+    background: #fff;
+    cursor: pointer;
+    transition: border-color .15s var(--ease), box-shadow .15s var(--ease), transform .25s var(--ease);
+}
+
+.mode-card:hover {
+    border-color: var(--ink-soft);
+}
+
+.builder-card .mode-card input {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mode-card:has(input:checked) {
+    border-color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.mode-card:has(input:focus-visible) {
+    outline: 3px solid var(--pen);
+    outline-offset: 2px;
+}
+
+.mode-name {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.mode-card[data-mode="easy"] .mode-name {
+    color: var(--ok);
+}
+
+.mode-card[data-mode="medium"] .mode-name {
+    color: var(--pen);
+}
+
+.mode-card[data-mode="hard"] .mode-name {
+    color: var(--red);
+}
+
+.mode-about {
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.mode-meta {
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+
+/* ---------- interview ---------- */
+
+.progress-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.mode-pill {
+    padding: 2px 10px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.timer {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.timer.low {
+    color: var(--red);
+}
+
+.progress-bar {
+    height: 6px;
+    margin: 10px 0 18px;
+    background: var(--rule-soft);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--ink);
+    transition: width .3s var(--ease);
+}
+
+.question-kind {
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+}
+
+.question-text {
+    font-size: clamp(20px, 3vw, 26px);
+    margin-bottom: 14px;
+}
+
+.question-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.question-tools button[hidden] {
+    display: none;
+}
+
+.question-tools button.listening {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.hint-box {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    background: #fff9d6;
+    border-left: 4px solid var(--highlight);
+    font-size: 14px;
+}
+
+#answerText {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--rule);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    resize: vertical;
+}
+
+.answer-meta {
+    margin: 6px 0 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+
+.interview .builder-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+/* ---------- feedback ---------- */
+
+.feedback-head,
+.result-top {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.score-badge {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.score-badge.big {
+    width: 96px;
+    height: 96px;
+    font-size: 34px;
+}
+
+.score-badge.good {
+    color: var(--ok);
+}
+
+.score-badge.mid {
+    color: var(--pen);
+}
+
+.score-badge.low {
+    color: var(--red);
+}
+
+.score-badge svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.score-badge .ring-bg,
+.score-badge .ring-fg {
+    fill: none;
+    stroke-width: 5;
+}
+
+.score-badge .ring-bg {
+    stroke: var(--rule-soft);
+}
+
+.score-badge .ring-fg {
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s var(--ease);
+}
+
+.score-badge .num {
+    position: relative;
+    font-variant-numeric: tabular-nums;
+}
+
+.feedback-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.interview ul,
+.interview ol {
+    padding-left: 20px;
+    display: grid;
+    gap: 4px;
+    font-size: 15px;
+}
+
+.model-answer {
+    font-size: 15px;
+    padding: 10px 12px;
+    background: var(--desk);
+    border-radius: var(--radius);
+}
+
+.follow-up {
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-left: 4px solid var(--pen);
+    background: #eef0ff;
+}
+
+.follow-up h3 {
+    margin-top: 0;
+}
+
+#nextButton {
+    margin-top: 16px;
+    justify-self: start;
+}
+
+.result-grade {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.kind-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.review-list li {
+    padding: 8px 0;
+    border-top: 1px dashed var(--rule);
+}
+
+.review-list .q {
+    font-weight: 600;
+}
+
+.review-list .s {
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+
+/* =========================================================
+   Motion. Every "before" state sits behind .js-motion (added by motion.js), so the page is complete
+   without scripts. Reduced motion: common.css shortens animations, and the rules below stop the loops.
+   ========================================================= */
+
+@keyframes stage-in {
+    from { opacity: 0; translate: 0 18px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes q-swap {
+    from { opacity: 0; translate: 22px 0; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes pill-pop {
+    0%   { scale: .8; }
+    60%  { scale: 1.12; }
+    100% { scale: 1; }
+}
+
+@keyframes dot-bounce {
+    0%, 60%, 100% { translate: 0 0; opacity: .35; }
+    30%           { translate: 0 -4px; opacity: 1; }
+}
+
+@keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: .45; }
+}
+
+@keyframes listen-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(220, 47, 72, .5); }
+    100% { box-shadow: 0 0 0 9px rgba(220, 47, 72, 0); }
+}
+
+/* a stage and the cards inside it rise in one after another each time it is shown */
+.js-motion .interview section > * {
+    animation: stage-in .5s var(--ease) both;
+}
+
+.js-motion .interview section > *:nth-child(2) { animation-delay: .08s; }
+.js-motion .interview section > *:nth-child(3) { animation-delay: .16s; }
+.js-motion .interview section > *:nth-child(4) { animation-delay: .24s; }
+
+/* next question slides in; the mode pill pops when the difficulty changes */
+.js-motion .q-swap {
+    animation: q-swap .45s var(--ease) both;
+}
+
+.js-motion .mode-pill.pop {
+    animation: pill-pop .4s var(--ease);
+}
+
+/* mode picker: a highlighter stroke sweeps behind the chosen difficulty */
+.builder-card .mode-card .mode-name {
+    justify-self: start;
+    background: linear-gradient(var(--highlight), var(--highlight)) 0 88% / 0% 62% no-repeat;
+    transition: background-size .35s var(--ease);
+}
+
+.mode-card:has(input:checked) .mode-name {
+    background-size: 100% 62%;
+}
+
+/* feedback lists: each point lands in turn */
+.js-motion #strengthList li,
+.js-motion #improveList li,
+.js-motion .review-list li {
+    animation: stage-in .45s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 250ms);
+}
+
+.js-motion .model-answer,
+.js-motion .follow-up {
+    animation: stage-in .5s var(--ease) both;
+    animation-delay: .75s;
+}
+
+/* key ideas: highlighter = covered, red pen = missing (same marks as the analysis page) */
+.concept-row .legend {
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+
+.concept-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    margin-top: 8px;
+}
+
+.concept {
+    padding: 0 3px;
+    font-size: 15px;
+}
+
+.concept.missed {
+    position: relative;
+    display: inline-block;
+    padding: 2px 10px;
+    margin: 2px 4px;
+    font-size: 15px;
+}
+
+/* the red pen circles the grade on the results screen */
+.grade-mark {
+    position: relative;
+    display: inline-block;
+    padding: 2px 14px;
+}
+
+/* per-answer score bars on the results screen */
+.review-list .bar {
+    display: block;
+    height: 4px;
+    margin-top: 6px;
+    background: var(--rule-soft);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.review-list .bar i {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--ink);
+    transition: width .8s var(--ease);
+}
+
+/* "The interviewer is reading your answer..." */
+.dots span {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-left: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: dot-bounce 1s infinite;
+}
+
+.dots span:nth-child(2) { animation-delay: .15s; }
+.dots span:nth-child(3) { animation-delay: .3s; }
+
+/* running out of time, and listening to the microphone */
+.timer.low {
+    animation: pulse-soft 1s infinite;
+}
+
+.question-tools button.listening {
+    animation: listen-pulse 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dots span,
+    .timer.low,
+    .question-tools button.listening {
+        animation: none !important;
+    }
+
+    .mode-card:has(input:checked) .mode-name,
+    .score-badge .ring-fg,
+    .review-list .bar i {
+        transition: none;
+    }
+}
+
+@media (max-width: 720px) {
+
+    .mode-grid,
+    .feedback-cols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mode-card,
+    .progress-bar span {
+        transition: none;
+    }
+}
+
+@media print {
+
+    .dashboard-header,
+    .builder-actions,
+    #setupStage,
+    #interviewStage {
+        display: none !important;
+    }
+}
