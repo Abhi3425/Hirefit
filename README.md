@@ -166,3 +166,4 @@ so no email service is required.
 Vercel's filesystem is read-only, so the database must be Neon (the app stops with a clear error if `DATABASE_URL` is missing there).
 `render.yaml` is still there if you prefer Render.
 # Hirefit
+# Hirefit
